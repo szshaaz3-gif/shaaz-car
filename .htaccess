@@ -1,0 +1,13 @@
+Options -Indexes
+
+# Block direct access to private application folders and setup/database files.
+RewriteEngine On
+RewriteRule ^(config|includes|scratch)(/|$) - [F,L,NC]
+RewriteRule ^(database\.sql|install\.php|\.env)(/|$) - [F,L,NC]
+
+# Prevent access to hidden files (except standard ACME challenge paths).
+<FilesMatch "^\.(?!well-known/)">
+    Require all denied
+</FilesMatch>
+
+DirectoryIndex index.php index.html
