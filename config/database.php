@@ -7,12 +7,24 @@
  * database interactions, preventing SQL injection vulnerabilities.
  */
 
-// Centralized Database Credentials
-define('DB_HOST', 'localhost');
-define('DB_PORT', 3306);
-define('DB_NAME', 'car_rental_db');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+// Database credentials are loaded from a private, untracked file when present.
+// Create config/database.local.php on the server using database.local.php.example.
+// Keep real credentials out of GitHub.
+$localDatabaseConfigFile = __DIR__ . '/database.local.php';
+$localDatabaseConfig = [];
+
+if (is_file($localDatabaseConfigFile)) {
+    $loadedDatabaseConfig = require $localDatabaseConfigFile;
+    if (is_array($loadedDatabaseConfig)) {
+        $localDatabaseConfig = $loadedDatabaseConfig;
+    }
+}
+
+define('DB_HOST', (string)($localDatabaseConfig['host'] ?? 'localhost'));
+define('DB_PORT', (int)($localDatabaseConfig['port'] ?? 3306));
+define('DB_NAME', (string)($localDatabaseConfig['name'] ?? 'car_rental_db'));
+define('DB_USER', (string)($localDatabaseConfig['user'] ?? 'root'));
+define('DB_PASS', (string)($localDatabaseConfig['pass'] ?? ''));
 define('DB_CHARSET', 'utf8mb4');
 
 /**
