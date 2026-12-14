@@ -1,0 +1,13 @@
+<?php
+/**
+ * Copy this file to database.local.php on your InfinityFree hosting account.
+ * Replace every value with the credentials shown in InfinityFree Control Panel.
+ * Never commit database.local.php to GitHub.
+ */
+return [
+    'host' => 'YOUR_INFINITYFREE_MYSQL_HOSTNAME',
+    'port' => 3306,
+    'name' => 'YOUR_INFINITYFREE_DATABASE_NAME',
+    'user' => 'YOUR_INFINITYFREE_DATABASE_USERNAME',
+    'pass' => 'YOUR_INFINITYFREE_DATABASE_PASSWORD',
+];
