@@ -1,11 +1,8 @@
 -- ==========================================================
 -- Car Rental System (CRS) - Database Schema & Seed Data
 -- MCA Final Year Academic Project
--- Target Database: car_rental_db
+-- Import into the database selected in phpMyAdmin
 -- ==========================================================
-
-CREATE DATABASE IF NOT EXISTS `car_rental_db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `car_rental_db`;
 
 -- Disable Foreign Key checks during schema generation
 SET FOREIGN_KEY_CHECKS = 0;
@@ -13,7 +10,6 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- --------------------------------------------------------
 -- 1. Table: admins
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `admins`;
 CREATE TABLE `admins` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `username` VARCHAR(50) NOT NULL UNIQUE,
@@ -26,7 +22,6 @@ CREATE TABLE `admins` (
 -- --------------------------------------------------------
 -- 2. Table: users (Customers)
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(100) NOT NULL,
@@ -42,7 +37,6 @@ CREATE TABLE `users` (
 -- --------------------------------------------------------
 -- 3. Table: drivers
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `drivers`;
 CREATE TABLE `drivers` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(100) NOT NULL,
@@ -60,7 +54,6 @@ CREATE TABLE `drivers` (
 -- --------------------------------------------------------
 -- 4. Table: categories
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `categories`;
 CREATE TABLE `categories` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(50) NOT NULL UNIQUE,
@@ -72,7 +65,6 @@ CREATE TABLE `categories` (
 -- --------------------------------------------------------
 -- 5. Table: cars
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `cars`;
 CREATE TABLE `cars` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `category_id` INT UNSIGNED NOT NULL,
@@ -105,7 +97,6 @@ CREATE TABLE `cars` (
 -- --------------------------------------------------------
 -- 6. Table: bookings
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `bookings`;
 CREATE TABLE `bookings` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `booking_code` VARCHAR(20) NOT NULL UNIQUE,
@@ -142,7 +133,6 @@ CREATE TABLE `bookings` (
 -- --------------------------------------------------------
 -- 7. Table: trips
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `trips`;
 CREATE TABLE `trips` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `booking_id` INT UNSIGNED NOT NULL UNIQUE,
@@ -161,7 +151,6 @@ CREATE TABLE `trips` (
 -- --------------------------------------------------------
 -- 8. Table: payments
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `payments`;
 CREATE TABLE `payments` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `booking_id` INT UNSIGNED NOT NULL,
@@ -176,7 +165,6 @@ CREATE TABLE `payments` (
 -- --------------------------------------------------------
 -- 9. Table: reviews
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `reviews`;
 CREATE TABLE `reviews` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `user_id` INT UNSIGNED NOT NULL,
@@ -193,7 +181,6 @@ CREATE TABLE `reviews` (
 -- --------------------------------------------------------
 -- 10. Table: contact_messages
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `contact_messages`;
 CREATE TABLE `contact_messages` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `name` VARCHAR(100) NOT NULL,
@@ -208,7 +195,6 @@ CREATE TABLE `contact_messages` (
 -- --------------------------------------------------------
 -- 11. Table: notifications
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `notifications`;
 CREATE TABLE `notifications` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `admin_id` INT UNSIGNED NULL,
@@ -226,7 +212,6 @@ CREATE TABLE `notifications` (
 -- --------------------------------------------------------
 -- 12. Table: audit_logs
 -- --------------------------------------------------------
-DROP TABLE IF EXISTS `audit_logs`;
 CREATE TABLE `audit_logs` (
     `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     `admin_id` INT UNSIGNED NULL,
